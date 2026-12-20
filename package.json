@@ -1,0 +1,15 @@
+{
+  "description": "Medidor de visitas gratuito e de código aberto, rodando inteiro na Cloudflare gratuita (Worker + D1). Sem cookie e sem identificar a pessoa.",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "license": "MIT",
+  "name": "visitas-livres",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node test/test.mjs && node test/fluxos.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

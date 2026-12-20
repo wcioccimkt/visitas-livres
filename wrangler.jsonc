@@ -1,0 +1,27 @@
+{
+  // Visitas Livres — configuração do Cloudflare Worker.
+  // Antes do primeiro deploy, crie o banco D1 e cole o id abaixo:
+  //   npx wrangler d1 create visitas-livres
+  "name": "visitas-livres",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "visitas-livres",
+      "database_id": "COLE_AQUI_O_ID_DO_D1"
+    }
+  ],
+  "vars": {
+    // Nome exibido no painel. Troque pela sua marca.
+    "APP_NAME": "Visitas Livres",
+    // E-mail autorizado a criar a senha no primeiro acesso.
+    // Deixe vazio para o primeiro e-mail informado virar o administrador
+    // (nesse caso, crie sua senha logo após publicar, antes de divulgar o endereço).
+    "ADMIN_EMAIL": "",
+    // Remetente do e-mail de recuperação de senha (opcional, via Resend).
+    // Para ativar, defina também o segredo RESEND_API_KEY no Worker:
+    //   npx wrangler secret put RESEND_API_KEY
+    "RESEND_FROM": ""
+  }
+}
